@@ -1,11 +1,7 @@
 # my-portfolio
 
+I am Rishik Rontala, a senior in high school. I consider myself an outdoors kind of guy, hence all of my interests have been related to sports activities. I play pickleball, soccer, basketball, tennis, and sometimes volleyball. I enjoy swimming and work out in the gym every day.
+
+I have taken part in many hackathons before, but this time I wanted to do something a bit different. Once I learned about Hack Club, I knew I would be building something at this one. Phantom is such a cool thing to be working on!
 
 my personal website, built with html and tailwind.
-
-a bit about me and what i like
-links to my other stuff.
-This is my first website i built for phantom hackclub. 
-I have built over 15 + apps and websites for hackathons til now and i am excited to starting building for phantom.
-
-This website tells some infomation about me and I used html and tailwind to build this website 

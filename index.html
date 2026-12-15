@@ -1,24 +1,428 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<title>Rishik Rontala's Portfolio</title>
-        <script src="https://cdn.tailwindcss.com"></script>
-	</head>
+<html lang="en">
 
-	<body class = "bg-sky-100 p-10">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Rishik Rontala">
+        <title>About Me</title>
+        <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono&display=swap"
+                rel="stylesheet">
 
-		<h1 class="text-sky-500 text-6x1 font-bold"> Rishik Rontala </h1>
-		<p class = "mt-2 text-gray-800"> Hi this is Rishik Rontala. This is a website I can show off to friends and family. 
-           This is my first website and i am very excited to show it off to everyone I know and 
-           I am ver exited about it.
-           <h2 class = "mt-10 text-3x1 font-bold text-sky-500"> About me</h2>
-           <p class = "mt-2 text-gray-800"> I am a 17 year old high school senior. I am a very hard working and dedicated student. 
-            I want to study Computer Science in college.
-           </p>
-        </p>
-        <h2 class="mt-10  text- 3x1 font-bold text-sky-500">I am a outdoor person. I like to go hiking play various sports outside.</h2>
-        <img src="https://assets.hackclub.com/flag-orpheus-top.svg" 
-        alt="Hack Club flag" 
-        class="mt-8 w-64 broader-4 p-3 broader-sky-400 rounded-lg bg-white  " />
-	</body>
+        <style>
+                :root {
+                        --navy: #11243b;
+                        --blue: #d8e9f5;
+                        --gold: #ceb381;
+                        --margin: clamp(20px, 4.5vw, 72px);
+                        --ease: cubic-bezier(.16, 1, .3, 1);
+                }
+
+                * {
+                        margin: 0;
+                        padding: 0;
+                        box-sizing: border-box;
+                }
+
+                body {
+                        font-family: Archivo, sans-serif;
+                        background: var(--blue);
+                        color: var(--navy);
+                        overflow: hidden;
+                        -webkit-font-smoothing: antialiased;
+                }
+
+                body::after {
+                        content: "";
+                        position: fixed;
+                        inset: -10%;
+                        z-index: 3;
+                        pointer-events: none;
+                        opacity: .14;
+                        mix-blend-mode: multiply;
+                        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+                        animation: grain .7s steps(3) infinite;
+                }
+
+                @keyframes grain {
+
+                        0%,
+                        100% {
+                                transform: translate(0, 0);
+                        }
+
+                        33% {
+                                transform: translate(-5%, 3%);
+                        }
+
+                        66% {
+                                transform: translate(4%, -5%);
+                        }
+                }
+
+                .mono {
+                        font: 400 clamp(9.5px, .72vw, 11.5px)/1.5 "JetBrains Mono", monospace;
+                        letter-spacing: .16em;
+                        text-transform: uppercase;
+                }
+
+                #intro {
+                        position: fixed;
+                        inset: 0;
+                        z-index: 2;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                        padding: 32px var(--margin);
+                        background: radial-gradient(ellipse at 50% 45%, var(--navy) 45%, #0d1d32);
+                        color: var(--blue);
+                        user-select: none;
+                        -webkit-user-select: none;
+                        transition: transform 1.15s .55s var(--ease);
+                }
+
+                header,
+                footer {
+                        display: flex;
+                        justify-content: space-between;
+                        gap: 16px;
+                }
+
+                header {
+                        overflow: hidden;
+                        color: #a6bed4;
+                }
+
+                header span {
+                        transition: transform .9s .25s var(--ease);
+                }
+
+                footer {
+                        align-items: flex-end;
+                }
+
+                footer .mono {
+                        color: #a6bed4;
+                }
+
+                .loading {
+                        display: flex;
+                        align-items: baseline;
+                        gap: 12px;
+                }
+
+                #number,
+                h1 {
+                        font-weight: 800;
+                        font-stretch: 118%;
+                        letter-spacing: -.045em;
+                        line-height: .84;
+                }
+
+                #number {
+                        font-size: clamp(38px, 7vw, 92px);
+                }
+
+                button {
+                        position: relative;
+                        align-self: center;
+                        width: min(220px, 60vw, 52dvh);
+                        aspect-ratio: 1;
+                        flex-shrink: 0;
+                        border-radius: 50%;
+                        background: none;
+                        border: none;
+                        color: inherit;
+                        cursor: pointer;
+                        touch-action: none;
+                        -webkit-touch-callout: none;
+                        -webkit-tap-highlight-color: transparent;
+                }
+
+                button:focus {
+                        outline: 2px solid var(--gold);
+                        outline-offset: 4px;
+                }
+
+                button svg {
+                        position: absolute;
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        transform: rotate(-90deg);
+                }
+
+                #progress {
+                        stroke: var(--gold);
+                        stroke-dasharray: 100;
+                        stroke-dashoffset: 100;
+                        transition: stroke-dashoffset .45s var(--ease);
+                }
+
+                button.holding #progress {
+                        stroke-dashoffset: 0;
+                        transition: stroke-dashoffset .9s linear;
+                }
+
+                button span {
+                        display: block;
+                        transition: .9s var(--ease);
+                }
+
+                button:disabled span {
+                        opacity: 0;
+                        transform: translateY(12px);
+                }
+
+                button:hover span {
+                        color: var(--gold);
+                }
+
+                button,
+                .loading {
+                        transition: opacity .5s, transform .5s cubic-bezier(.7, 0, .84, 0);
+                }
+
+                #intro.leaving {
+                        transform: translateY(-100%);
+                }
+
+                .leaving header span {
+                        transform: translateY(-110%);
+                }
+
+                .leaving button,
+                .leaving .loading {
+                        opacity: 0;
+                        transform: translateY(-24px);
+                }
+
+                main {
+                        min-height: 100dvh;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        padding: 10vh var(--margin);
+                        background: radial-gradient(ellipse at 92% 0%, #b6d1e6, transparent 65%);
+                }
+
+                h1 {
+                        font-size: min(14vw, 220px);
+                        text-transform: uppercase;
+                        outline: none;
+                }
+
+                h1 span {
+                        color: var(--gold);
+                }
+
+                .about {
+                        width: 100%;
+                        margin-top: clamp(32px, 7vh, 88px);
+                        padding-top: clamp(24px, 4vh, 56px);
+                        border-top: 1px solid #11243b40;
+                }
+
+                #bio {
+                        width: 100%;
+                        text-align: left;
+                        font-size: clamp(16px, 1.25vw, 20px);
+                        line-height: 1.55;
+                        white-space: pre-line;
+                }
+
+                .show .about {
+                        animation: appear 1s .8s var(--ease) both;
+                }
+
+                @keyframes appear {
+                        from {
+                                opacity: 0;
+                                transform: translateY(28px);
+                        }
+
+                        to {
+                                opacity: 1;
+                                transform: translateY(0);
+                        }
+                }
+
+                @media (max-width: 680px) {
+                        .loading {
+                                flex-direction: column;
+                                align-items: flex-end;
+                                gap: 6px;
+                        }
+
+                        footer>.mono {
+                                max-width: 23ch;
+                        }
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+
+                        *,
+                        body::after {
+                                animation: none !important;
+                                transition: none !important;
+                        }
+                }
+        </style>
+</head>
+
+<body>
+
+        <div id="intro">
+                <header class="mono">
+                        <span>Rishik Rontala — About Me</span>
+                        <time></time>
+                </header>
+
+                <button disabled aria-label="Click and hold to enter">
+                        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                                <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-opacity=".22"
+                                        stroke-width=".6" />
+                                <circle id="progress" cx="50" cy="50" r="46" pathLength="100" stroke-width="1.6"
+                                        stroke-linecap="round" />
+                        </svg>
+                        <span class="mono">Click<br>&amp; Hold</span>
+                </button>
+
+                <footer>
+                        <div class="mono"></div>
+                        <div class="loading">
+                                <span class="mono">Loading</span>
+                                <span id="number">000</span>
+                        </div>
+                </footer>
+        </div>
+
+        <main inert>
+                <h1 tabindex="-1">About Me<span>.</span></h1>
+
+                <div class="about">
+                        <div id="bio">Hello everybody! I am Rishik Rontala, a senior in high school. I consider myself
+                                an outdoors kind of guy, hence all of my interests have been related to sports
+                                activities. I play pickleball, soccer, basketball, tennis, and sometimes volleyball. I
+                                enjoy swimming and work out in the gym every day.
+
+                                I have taken part in many hackathons before, but this time I wanted to do something a
+                                bit different. Once I learned about Hack Club, I knew I would be building something at
+                                this one. Phantom is such a cool thing to be working on!</div>
+                </div>
+        </main>
+
+        <script>
+                const intro = document.getElementById('intro');
+                const button = document.querySelector('button');
+                const number = document.getElementById('number');
+                const main = document.querySelector('main');
+                const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                document.querySelector('time').textContent = '© ' + new Date().getFullYear();
+
+                let timer;
+                let opened = false;
+                let activeInput = null;
+                const start = performance.now();
+
+                function load(now) {
+                        const duration = reduced ? 400 : 1900;
+                        const t = Math.max(0, Math.min((now - start) / duration, 1));
+                        const value = t < .5 ? 4 * t ** 3 : 1 - 4 * (1 - t) ** 3;
+
+                        number.textContent = String(Math.floor(value * 100)).padStart(3, '0');
+
+                        if (t < 1) {
+                                requestAnimationFrame(load);
+                        } else {
+                                button.disabled = false;
+                                button.focus({ preventScroll: true });
+                        }
+                }
+
+                requestAnimationFrame(load);
+
+                function enter() {
+                        if (opened) return;
+                        opened = true;
+
+                        intro.classList.add('leaving');
+                        main.classList.add('show');
+
+                        setTimeout(() => {
+                                intro.remove();
+                                main.inert = false;
+                                document.body.style.overflow = 'auto';
+                                document.querySelector('h1').focus({ preventScroll: true });
+                        }, reduced ? 0 : 1700);
+                }
+
+                function hold(id) {
+                        if (opened || button.disabled || activeInput !== null) return;
+
+                        if (reduced) {
+                                enter();
+                                return;
+                        }
+
+                        activeInput = id;
+                        button.classList.add('holding');
+                        timer = setTimeout(enter, 900);
+                }
+
+                function release(id = activeInput) {
+                        if (opened || id !== activeInput) return;
+
+                        clearTimeout(timer);
+                        activeInput = null;
+                        button.classList.remove('holding');
+                }
+
+                button.onpointerdown = e => {
+                        if (e.isPrimary && e.button === 0) hold(e.pointerId);
+                };
+
+                button.onpointerup = button.onpointerleave = button.onpointercancel = e => {
+                        release(e.pointerId);
+                };
+
+                button.onpointermove = e => {
+                        if (activeInput !== e.pointerId) return;
+
+                        const box = button.getBoundingClientRect();
+                        const x = e.clientX - box.left - box.width / 2;
+                        const y = e.clientY - box.top - box.height / 2;
+
+                        if (Math.hypot(x, y) > box.width / 2) release();
+                };
+
+                button.oncontextmenu = e => e.preventDefault();
+
+                button.onkeydown = e => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                if (!e.repeat) hold(e.key);
+                        }
+                };
+
+                button.onkeyup = e => release(e.key);
+
+                button.onclick = e => {
+                        if (e.detail === 0) enter();
+                };
+
+                window.onblur = button.onblur = () => release();
+
+                document.onvisibilitychange = () => {
+                        if (document.hidden) release();
+                };
+
+                if (reduced) {
+                        button.querySelector('span').textContent = 'Enter';
+                        button.setAttribute('aria-label', 'Enter');
+                }
+        </script>
+</body>
+
 </html>
