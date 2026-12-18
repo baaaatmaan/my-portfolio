@@ -267,6 +267,67 @@
                                 transition: none !important;
                         }
                 }
+
+                .personal-nav {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 12px 24px;
+                        margin-top: 24px;
+                }
+
+                .personal-section {
+                        margin-top: clamp(40px, 7vw, 96px);
+                        padding-top: 24px;
+                        border-top: 1px solid #11243b40;
+                        scroll-margin-top: 24px;
+                }
+
+                .personal-section h2 {
+                        margin-bottom: 20px;
+                        font-size: clamp(28px, 5vw, 64px);
+                        line-height: 1.05;
+                        letter-spacing: -.04em;
+                }
+
+                .personal-grid {
+                        display: grid;
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                        gap: 28px;
+                }
+
+                .personal-grid h3 {
+                        margin-bottom: 6px;
+                }
+
+                .personal-grid p {
+                        max-width: 60ch;
+                        line-height: 1.55;
+                }
+
+                .project-shot {
+                        display: block;
+                        width: 100%;
+                        aspect-ratio: 3 / 2;
+                        object-fit: cover;
+                        object-position: top;
+                        border: 1px solid #11243b40;
+                        margin-bottom: 14px;
+                }
+
+                .personal-nav a,
+                .personal-section a {
+                        color: var(--navy);
+                }
+
+                .project-links {
+                        margin-top: 12px;
+                }
+
+                @media (max-width: 680px) {
+                        .personal-grid {
+                                grid-template-columns: 1fr;
+                        }
+                }
         </style>
 </head>
 
@@ -310,6 +371,65 @@
                                 bit different. Once I learned about Hack Club, I knew I would be building something at
                                 this one. Phantom is such a cool thing to be working on!</div>
                 </div>
+                <nav class="personal-nav" aria-label="On this page">
+                        <a href="#interests">Interests</a>
+                        <a href="#projects">Hackathon projects</a>
+                </nav>
+
+                <section class="personal-section" id="interests">
+                        <h2>What I’m Into</h2>
+                        <div class="personal-grid">
+                                <div>
+                                        <h3>Sports</h3>
+                                        <p>Basketball and football are two of my favorite ways to spend time outside.
+                                        </p>
+                                </div>
+                                <div>
+                                        <h3>Coding</h3>
+                                        <p>I like making websites and trying out new ideas at hackathons.</p>
+                                </div>
+                        </div>
+                </section>
+
+                <section class="personal-section" id="projects">
+                        <h2>Hackathon Projects</h2>
+                        <div class="personal-grid">
+                                <article>
+                                        <img class="project-shot" src="explain-it-back.webp" loading="lazy" alt=""
+                                                Explain It Back feedback on a practice explanation about why the sky is
+                                                blue">
+                                        <h3>Explain It Back</h3>
+                                        <p>I built a study tool where you explain a topic from memory. It points out a
+                                                gap in your explanation and asks a follow-up question so you can try
+                                                again.</p>
+                                        <p class="project-links">
+                                                <a href=""
+                                                        https://github.com/rishikrrontala-bot/explain-it-back">Explain
+                                                        It Back code</a> ·
+                                                <a href="https://devpost.com/software/explain-it-back-v086zo"
+                                                        aria-label="Explain It Back on Devpost">Devpost
+                                                        submission</a>
+                                        </p>
+                                </article>
+                                <article>
+                                        <img class="project-shot" src="hookline.webp" loading="lazy" alt="" HOOKLINE
+                                                showing ranked clip suggestions and draft titles">
+                                        <h3>HOOKLINE</h3>
+                                        <p>I built HOOKLINE to go from a long transcript to a shortlist of clips. It
+                                                suggests where to cut along with titles and captions for the clips.</p>
+                                        <p class="project-links">
+                                                <a href="https://github.com/rishikrrontala-bot/hookline">HOOKLINE
+                                                        code</a> ·
+                                                <a href="https://devpost.com/software/hookline"
+                                                        aria-label="HOOKLINE on Devpost">Devpost submission</a>
+                                        </p>
+                                </article>
+                        </div>
+                        <p class="project-links">
+                                <a href="https://devpost.com/rishikrrontala-bot">All my Devpost projects</a> ·
+                                <a href="https://github.com/rishikrrontala-bot/portfolio">Portfolio on GitHub</a>
+                        </p>
+                </section>
         </main>
 
         <script>
